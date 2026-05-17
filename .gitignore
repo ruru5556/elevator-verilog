@@ -1,0 +1,19 @@
+# ModelSim が生成する作業ファイル(管理しない)
+work/
+transcript
+*.wlf
+*.bak
+*.mti
+*.cf
+modelsim.ini
+
+# プロジェクトファイルのバックアップ
+*.mpf.bak
+
+# OS が作るゴミファイル
+Thumbs.db
+.DS_Store
+
+# エディタの一時ファイル
+*.swp
+*~

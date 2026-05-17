@@ -1,0 +1,52 @@
+`timescale 1ns / 1ps
+
+module tb_elevator_system;
+
+    reg clk;
+    reg rst_n;
+    reg b_1st, b_2nd;
+
+    wire [1:0] mot_g;
+    wire       s_1st;
+    wire       s_2nd;
+
+    elevator_system dut (
+        .clk    (clk),
+        .rst_n  (rst_n),
+        .b_1st  (b_1st),
+        .b_2nd  (b_2nd),
+        .mot_g  (mot_g),
+        .s_1st  (s_1st),
+        .s_2nd  (s_2nd)
+    );
+
+    // ??????
+    initial begin
+        clk = 0;
+        forever #5 clk = ~clk;
+    end
+
+    // ???????: ????????!
+    initial begin
+        rst_n = 0;
+        b_1st = 0;
+        b_2nd = 0;
+
+        // ??10: ??????
+        #10 rst_n = 1;
+
+        // ??30: 2??????? (????)
+        #20 b_2nd = 1;
+        #10 b_2nd = 0;
+        // ? ?????? ? 5??????2??? ? ??
+
+        // ??100: 1???????
+        #60 b_1st = 1;
+        #10 b_1st = 0;
+        // ? ?????? ? 5??????1??? ? ??
+
+        // ??200: ??
+        #100 $finish;
+    end
+
+endmodule
